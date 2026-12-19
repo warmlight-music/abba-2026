@@ -6,26 +6,43 @@
 <title>Crystal Northern Light — Stockholm 1981</title>
 <style>
   :root{
-    --bg:#0b131c; /* Глубокий северный синий */
-    --bg2:#162636; /* Цвет льда */
+    --bg:#0b131c;
+    --bg2:#162636;
     --card:#1e3347;
-    --accent:#a8dadc; /* Серебристо-бирюзовый */
+    --accent:#a8dadc;
     --accent2:#7ca6b5;
-    --text:#f1faee; /* Кристально белый */
+    --text:#f1faee;
     --muted:#8ca3b5;
     --glow:rgba(168,218,220,.25);
   }
-  
+
   html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
   *{box-sizing:border-box;margin:0;padding:0}
-  
+
   body{
-    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; /* Чистый, современный шрифт */
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
     background: radial-gradient(circle at 50% 0%,var(--bg2) 0%,var(--bg) 70%);
     color:var(--text); min-height:100vh; display:flex; flex-direction:column;
     align-items:center; padding:24px 16px 48px; gap:24px;
     width: 100%; max-width: 100vw; overflow-x: hidden;
     -webkit-user-select: none; user-select: none; line-height: 1.5;
+  }
+
+  .lang {
+    align-self: flex-end;
+    display:flex; gap:6px;
+    background:var(--card);
+    padding:4px; border-radius:8px;
+    border:1px solid rgba(168,218,220,.25);
+  }
+  .lang button {
+    background:transparent; border:none; color:var(--muted);
+    padding:6px 16px; border-radius:6px; font-weight:800; font-size:13px;
+    cursor:pointer; transition:all .3s ease;
+  }
+  .lang button.active {
+    background:linear-gradient(135deg,var(--accent),var(--accent2));
+    color:#0b131c; box-shadow:0 4px 14px var(--glow);
   }
 
   .album { text-align:center; display:flex; flex-direction:column; align-items:center; gap:16px; width:100%; max-width:600px; margin-top: 20px;}
@@ -50,13 +67,13 @@
   .carousel { width:100%; max-width:960px; display:flex; gap:20px; overflow-x:auto; padding:10px 8px 20px; scroll-snap-type:x mandatory; scrollbar-width:thin; scrollbar-color:var(--accent) transparent; }
   .carousel::-webkit-scrollbar { height:6px; }
   .carousel::-webkit-scrollbar-thumb { background:var(--accent); border-radius:4px; }
-  
+
   .track { flex:0 0 auto; width:200px; scroll-snap-align:center; background:var(--card); border-radius:8px; padding:12px; cursor:pointer; transition:transform .2s, box-shadow .2s; border:1px solid rgba(255,255,255,.05); text-align:left; display: flex; flex-direction: column;}
   .track:hover { transform:translateY(-5px); box-shadow: 0 10px 25px var(--glow); border-color: rgba(168,218,220,.4); }
   .track.active { border:2px solid var(--accent); box-shadow:0 0 15px var(--glow); }
-  
+
   .track__cover { width:100%; aspect-ratio:1/1; border-radius:4px; object-fit:cover; display:block; margin-bottom:12px; background:var(--bg2); pointer-events: none; flex-shrink: 0; filter: contrast(1.1) brightness(0.95);}
-  
+
   .track__num { font-size:11px; color:var(--accent); font-weight:800; letter-spacing:.1em; margin-bottom:6px; }
   .track__name { font-size:15px; font-weight:800; margin-bottom:4px; line-height: 1.2; color: #fff; }
   .track__desc { font-size:12px; color:var(--muted); line-height: 1.4; flex-grow: 1; font-style: italic; font-family: 'Georgia', serif;}
@@ -68,24 +85,23 @@
   .player__title { font-weight:800; font-size:16px; line-height:1.25; margin-bottom:2px; color: #fff;}
   .player__artist { color:var(--muted); font-size:13px; font-family: 'Georgia', serif; font-style: italic;}
   .player audio { width:100%; outline: none; }
-  
+
   .player__nav { display:flex; justify-content:center; gap:16px; }
   .player__nav button { background:linear-gradient(135deg,var(--accent),var(--accent2)); border:none; color:#0b131c; padding:12px 24px; border-radius:8px; font-weight:800; font-size:14px; cursor:pointer; transition:filter 0.3s; text-transform: uppercase; letter-spacing: 1px;}
   .player__nav button:hover { filter:brightness(1.2); }
 </style>
 </head>
 <body>
-<!-- Кнопка возврата на главную -->
 <a href="https://warmlight-music.github.io/my-music/" class="back-to-main">
-    ← Вернуться  
+    ← Вернуться
 </a>
 
 <style>
     .back-to-main {
         position: fixed;
-        top: 20px; /* Опустили кнопку вниз, чтобы не мешать переключателю языка */
+        top: 20px;
         left: 20px;
-        background-color: #1a1512; /* Темный фон, как на скриншоте */
+        background-color: #1a1512;
         color: #d4af37;
         padding: 10px 20px;
         border-radius: 30px;
@@ -97,30 +113,28 @@
         transition: all 0.3s ease;
         z-index: 9999;
     }
-
     .back-to-main:hover {
         background-color: #d4af37;
         color: #1a1512;
         transform: translateY(-2px);
         box-shadow: 0 6px 20px rgba(212, 175, 55, 0.4);
     }
-    
-    /* Для мобильных телефонов можно сделать ее чуть меньше */
     @media (max-width: 768px) {
-        .back-to-main {
-            top: 20px; /* На телефоне шапка может быть чуть меньше */
-            left: 10px;
-            padding: 8px 15px;
-            font-size: 12px;
-        }
+        .back-to-main { top: 20px; left: 10px; padding: 8px 15px; font-size: 12px; }
     }
 </style>
+
+  <div class="lang" role="group" aria-label="Language">
+    <button id="btnRu">RU</button>
+    <button id="btnEn" class="active">EN</button>
+  </div>
+
   <section class="album">
     <img class="album__cover" id="albumCover" src="cover.jpg" alt="Album Cover">
-    <h1 class="album__title">Crystal Northern Light</h1>
-    <p class="album__sub">Stockholm 1981</p>
-    
-    <p class="album__announce">
+    <h1 class="album__title" id="albumTitle">Crystal Northern Light</h1>
+    <p class="album__sub" id="albumSub">Stockholm 1981</p>
+
+    <p class="album__announce" id="albumAnnounce">
       Семь оригинальных композиций, воссоздающих золотую магию скандинавского симфо-попа. Хрустальный женский вокал, плотные гармонии, каскады рояля и оркестровые струнные — светлое виниловое путешествие от северных фьордов до солнечного побережья.
     </p>
   </section>
@@ -144,31 +158,44 @@
 
 <script>
   const album = {
-    title: "Crystal Northern Light",
+    titleEn: "Crystal Northern Light",
+    titleRu: "Хрустальный северный свет",
+    subEn: "Stockholm 1981",
+    subRu: "Стокгольм 1981",
+    announceEn: "Seven original compositions recreating the golden magic of Scandinavian symphonic pop. Crystal female vocals, lush harmonies, cascading piano and orchestral strings — a bright vinyl journey from northern fjords to the sunlit coast.",
+    announceRu: "Семь оригинальных композиций, воссоздающих золотую магию скандинавского симфо-попа. Хрустальный женский вокал, плотные гармонии, каскады рояля и оркестровые струнные — светлое виниловое путешествие от северных фьордов до солнечного побережья.",
     cover: "cover.jpg",
     tracks: [
-      { id: 1, name: "Dancing Through the Tears", desc: "В духе «S.O.S.»" },
-      { id: 2, name: "Shadows on the Snow", desc: "В духе «The Winner Takes It All»" },
-      { id: 3, name: "Echoes of the Fjord", desc: "В духе «Fernando»" },
-      { id: 4, name: "One More Look at You", desc: "В духе «Mamma Mia» / «Waterloo»" },
-      { id: 5, name: "Golden Sun of Malaga", desc: "В духе «Chiquitita» / «Hasta Mañana»" },
-      { id: 6, name: "Diamonds and Paper", desc: "В духе «Money, Money, Money»" },
-      { id: 7, name: "Thank You for the Melody", desc: "В духе «Thank You for the Music»" }
+      { id: 1, en: "Dancing Through the Tears", ru: "Танцуя сквозь слёзы",      descEn: "In the vein of «S.O.S.»", descRu: "В духе «S.O.S.»" },
+      { id: 2, en: "Shadows on the Snow",       ru: "Тени на снегу",            descEn: "In the vein of «The Winner Takes It All»", descRu: "В духе «The Winner Takes It All»" },
+      { id: 3, en: "Echoes of the Fjord",       ru: "Эхо фьорда",               descEn: "In the vein of «Fernando»", descRu: "В духе «Fernando»" },
+      { id: 4, en: "One More Look at You",      ru: "Ещё один взгляд на тебя",  descEn: "In the vein of «Mamma Mia» / «Waterloo»", descRu: "В духе «Mamma Mia» / «Waterloo»" },
+      { id: 5, en: "Golden Sun of Malaga",      ru: "Золотое солнце Малаги",    descEn: "In the vein of «Chiquitita» / «Hasta Mañana»", descRu: "В духе «Chiquitita» / «Hasta Mañana»" },
+      { id: 6, en: "Diamonds and Paper",        ru: "Бриллианты и бумага",      descEn: "In the vein of «Money, Money, Money»", descRu: "В духе «Money, Money, Money»" },
+      { id: 7, en: "Thank You for the Melody",  ru: "Спасибо за мелодию",       descEn: "In the vein of «Thank You for the Music»", descRu: "В духе «Thank You for the Music»" }
     ]
   };
 
+  let lang = 'en';
   let currentTrack = -1;
 
-  const carousel    = document.getElementById('carousel');
-  const audio       = document.getElementById('audio');
-  const playerCover = document.getElementById('playerCover');
-  const playerTitle = document.getElementById('playerTitle');
-  const playerArtist= document.getElementById('playerArtist');
+  const carousel      = document.getElementById('carousel');
+  const audio         = document.getElementById('audio');
+  const playerCover   = document.getElementById('playerCover');
+  const playerTitle   = document.getElementById('playerTitle');
+  const playerArtist  = document.getElementById('playerArtist');
+  const albumTitle    = document.getElementById('albumTitle');
+  const albumSub      = document.getElementById('albumSub');
+  const albumAnnounce = document.getElementById('albumAnnounce');
+  const btnRu         = document.getElementById('btnRu');
+  const btnEn         = document.getElementById('btnEn');
 
   const pad = (n) => String(n).padStart(2,'0');
-  
   const coverPath = (id) => `covers/${pad(id)}.jpg`;
-  const songPath  = (id) => `en${pad(id)}.mp3`;
+  const songPath  = (id) => `${lang}${pad(id)}.mp3`;
+
+  const trackName = (t) => lang === 'ru' ? t.ru : t.en;
+  const trackDesc = (t) => lang === 'ru' ? t.descRu : t.descEn;
 
   function renderCarousel(){
     carousel.innerHTML = '';
@@ -177,14 +204,20 @@
       el.className = 'track' + (i === currentTrack ? ' active' : '');
       el.dataset.index = i;
       el.innerHTML = `
-        <img class="track__cover" src="${coverPath(t.id)}" alt="${t.name}">
+        <img class="track__cover" src="${coverPath(t.id)}" alt="${trackName(t)}">
         <div class="track__num">TRACK #${t.id}</div>
-        <div class="track__name">${t.name}</div>
-        <div class="track__desc">${t.desc}</div>
+        <div class="track__name">${trackName(t)}</div>
+        <div class="track__desc">${trackDesc(t)}</div>
       `;
       el.addEventListener('click', () => play(i));
       carousel.appendChild(el);
     });
+  }
+
+  function updateAlbumHeader(){
+    albumTitle.textContent    = lang === 'ru' ? album.titleRu : album.titleEn;
+    albumSub.textContent      = lang === 'ru' ? album.subRu : album.subEn;
+    albumAnnounce.textContent = lang === 'ru' ? album.announceRu : album.announceEn;
   }
 
   function play(i){
@@ -195,8 +228,8 @@
     const t = album.tracks[i];
 
     playerCover.src = coverPath(t.id);
-    playerTitle.textContent = t.name;
-    playerArtist.textContent = t.desc;
+    playerTitle.textContent = trackName(t);
+    playerArtist.textContent = trackDesc(t);
 
     [...carousel.querySelectorAll('.track')].forEach((el, idx) => el.classList.toggle('active', idx === i));
     carousel.children[i]?.scrollIntoView({behavior:'smooth', inline:'center', block:'nearest'});
@@ -205,12 +238,48 @@
     audio.play().catch(()=>{});
   }
 
+  function setLang(newLang){
+    if (lang === newLang) return;
+
+    const wasPlaying = !audio.paused;
+    const time = audio.currentTime;
+
+    lang = newLang;
+
+    btnRu.classList.toggle('active', lang === 'ru');
+    btnEn.classList.toggle('active', lang === 'en');
+    document.documentElement.lang = lang;
+
+    updateAlbumHeader();
+    renderCarousel();
+
+    document.getElementById('prevBtn').textContent = lang === 'en' ? '⏮ Prev' : '⏮ Пред';
+    document.getElementById('nextBtn').textContent = lang === 'en' ? 'Next ⏭' : 'След ⏭';
+
+    if (currentTrack >= 0){
+      const t = album.tracks[currentTrack];
+      playerCover.src = coverPath(t.id);
+      playerTitle.textContent = trackName(t);
+      playerArtist.textContent = trackDesc(t);
+
+      audio.src = songPath(t.id);
+      audio.currentTime = time;
+
+      if (wasPlaying) {
+        audio.play().catch(()=>{});
+      }
+    } else {
+      playerTitle.textContent  = lang === 'en' ? 'Pick a track' : 'Выбери трек';
+      playerArtist.textContent = lang === 'en' ? 'Stockholm 1981' : 'Стокгольм 1981';
+    }
+  }
+
+  btnRu.addEventListener('click', () => setLang('ru'));
+  btnEn.addEventListener('click', () => setLang('en'));
+
   document.getElementById('prevBtn').onclick = () => play(currentTrack - 1);
   document.getElementById('nextBtn').onclick = () => play(currentTrack + 1);
   audio.addEventListener('ended', () => play(currentTrack + 1));
-
-  document.addEventListener('contextmenu', e => e.preventDefault());
-  document.addEventListener('dragstart', e => e.preventDefault());
 
   renderCarousel();
 </script>
